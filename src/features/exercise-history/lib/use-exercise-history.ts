@@ -1,5 +1,6 @@
-import { Api } from '@/shared/api';
 import { useCallback, useEffect, useState } from 'react';
+
+import { Api } from '@/shared/api';
 
 import {
   type ExerciseHistoryEntry,
@@ -34,7 +35,10 @@ export const useExerciseHistory = (
     setState(INITIAL_STATE);
 
     Api.exercise
-      .getExerciseSetsHistory({ exercise_id: exerciseId, gymer_id: gymerId })
+      .getExerciseSetsHistory({
+        exercise_id: exerciseId,
+        gymer_id: gymerId,
+      })
       .then((history) => {
         if (cancelled) return;
 

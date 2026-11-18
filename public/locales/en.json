@@ -102,17 +102,56 @@
     "nextExercise": "Next",
     "history": {
       "button": "History",
-      "title": "Exercise history",
+      "title": "History",
       "empty": "No completed sets yet",
       "error": "Failed to load history",
-      "retry": "Retry"
+      "retry": "Retry",
+      "mode": {
+        "list": "List",
+        "chart": "Chart"
+      },
+      "metric": {
+        "weight": "Weight",
+        "e1rm": "e1RM",
+        "volume": "Volume"
+      },
+      "period": {
+        "all": "All time",
+        "m3": "3 months",
+        "m6": "6 months",
+        "y1": "1 year"
+      },
+      "summary": {
+        "total": "Total",
+        "sessions_one": "session",
+        "sessions_other": "sessions",
+        "record": "Max weight",
+        "trend": "e1RM trend",
+        "volume": "Max volume"
+      },
+      "badge": {
+        "record": "record",
+        "maxSet": "to failure",
+        "e1rmRecord": "e1RM · {{value}}",
+        "volumeRecord": "Volume · {{value}}",
+        "weightRecord": "Weight · {{value}}"
+      },
+      "chart": {
+        "empty": "Not enough data for a chart",
+        "single": "Only one session — the chart appears after the next one"
+      },
+      "units": {
+        "volume": "kg"
+      }
     },
     "max": "max",
     "videoLinkTitle": "Video link",
     "videoLinkPlaceholder": "Link",
     "units": {
       "kg": "kg",
-      "reps": "reps"
+      "reps": "reps",
+      "reps_one": "rep",
+      "reps_other": "reps"
     },
     "upload": {
       "title": "Add file",

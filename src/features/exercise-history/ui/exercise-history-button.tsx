@@ -8,7 +8,6 @@ import { ExerciseHistoryDrawer } from './exercise-history-drawer';
 export type ExerciseHistoryButtonProps = {
   exerciseId?: number | null;
   gymerId?: number | null;
-  exerciseName?: string | null;
   withLabel?: boolean;
   size?: ButtonProps['size'];
 };
@@ -16,7 +15,6 @@ export type ExerciseHistoryButtonProps = {
 export const ExerciseHistoryButton = ({
   exerciseId,
   gymerId,
-  exerciseName,
   withLabel = false,
   size,
 }: ExerciseHistoryButtonProps) => {
@@ -43,7 +41,6 @@ export const ExerciseHistoryButton = ({
         open={open}
         exerciseId={exerciseId}
         gymerId={gymerId}
-        exerciseName={exerciseName}
         onClose={() => setOpen(false)}
       />
     </ConfigProvider>

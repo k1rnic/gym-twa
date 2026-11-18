@@ -114,7 +114,6 @@ export const WorkoutExerciseForm = (props: WorkoutExerciseFormProps) => {
                 <ExerciseHistoryButton
                   exerciseId={exercise.exercise_id}
                   gymerId={workout.gymer_id}
-                  exerciseName={exercise.exercise?.exercise_name}
                 />
               </Flex>
 

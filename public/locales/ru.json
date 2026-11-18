@@ -112,17 +112,60 @@
     "nextExercise": "Дальше",
     "history": {
       "button": "История",
-      "title": "История упражнения",
+      "title": "История",
       "empty": "Пока нет выполненных подходов",
       "error": "Не удалось загрузить историю",
-      "retry": "Повторить"
+      "retry": "Повторить",
+      "mode": {
+        "list": "Список",
+        "chart": "График"
+      },
+      "metric": {
+        "weight": "Вес",
+        "e1rm": "e1RM",
+        "volume": "Объём"
+      },
+      "period": {
+        "all": "Всё время",
+        "m3": "3 месяца",
+        "m6": "6 месяцев",
+        "y1": "1 год"
+      },
+      "summary": {
+        "total": "Всего",
+        "sessions_one": "тренировка",
+        "sessions_few": "тренировки",
+        "sessions_many": "тренировок",
+        "sessions_other": "тренировок",
+        "record": "Макс. вес",
+        "trend": "Тренд e1RM",
+        "volume": "Макс. объём"
+      },
+      "badge": {
+        "record": "рекорд",
+        "maxSet": "на максимум",
+        "e1rmRecord": "e1RM · {{value}}",
+        "volumeRecord": "Объём · {{value}}",
+        "weightRecord": "Вес · {{value}}"
+      },
+      "chart": {
+        "empty": "Недостаточно данных для графика",
+        "single": "Всего одна тренировка — график появится после следующей"
+      },
+      "units": {
+        "volume": "кг"
+      }
     },
     "max": "max",
     "videoLinkTitle": "Ссылка на видео",
     "videoLinkPlaceholder": "Ссылка",
     "units": {
       "kg": "кг",
-      "reps": "раз"
+      "reps": "раз",
+      "reps_one": "раз",
+      "reps_few": "раза",
+      "reps_many": "раз",
+      "reps_other": "раз"
     },
     "upload": {
       "title": "Добавить файл",
