@@ -11,7 +11,9 @@ export const formatHistorySet = (
       : `${set.weight} ${t('exercise.units.kg')}`;
 
   const reps =
-    set.reps === null ? '—' : `${set.reps} ${t('exercise.units.reps')}`;
+    set.reps === null
+      ? '—'
+      : `${set.reps} ${t('exercise.units.reps', { count: set.reps })}`;
 
   return `${weight} × ${reps}`;
 };
