@@ -2,7 +2,12 @@ import { useToggle } from '@/shared/lib/hooks';
 import { useTheme } from '@/shared/lib/theme';
 import { useCountDown } from '@/shared/ui/countdown/lib';
 import { Flex } from '@/shared/ui/flex';
-import { PlayIcon, XIcon } from '@phosphor-icons/react';
+import {
+  ArrowArcLeftIcon,
+  ArrowArcRightIcon,
+  PlayIcon,
+  XIcon,
+} from '@phosphor-icons/react';
 import { Button, Drawer, Typography } from 'antd';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -75,6 +80,8 @@ export const CountDownDrawer = (props: CountDownDrawerProps) => {
   const [countDownValue, setCountDownValue] = useState(props.value);
 
   const countdown = useCountDown(countDownValue);
+  const resetCountdown = countdown.reset;
+  const startCountdown = countdown.start;
 
   const close = () => {
     toggle();
@@ -86,16 +93,25 @@ export const CountDownDrawer = (props: CountDownDrawerProps) => {
     countdown.start();
   };
 
+  const adjustTime = (seconds: number) => {
+    if (seconds > 0) {
+      countdown.addSeconds(seconds);
+      if (!countdown.isRunning) countdown.start();
+    } else {
+      countdown.removeSeconds(Math.abs(seconds));
+    }
+  };
+
   useEffect(() => {
     setCountDownValue(props.value);
-  }, [props.value]);
+    if (!opened) resetCountdown(props.value);
+  }, [props.value, opened, resetCountdown]);
 
   useEffect(() => {
     if (opened) {
-      countdown.reset();
-      countdown.start();
+      startCountdown();
     }
-  }, [opened]);
+  }, [opened, startCountdown]);
 
   return (
     <>
@@ -132,19 +148,72 @@ export const CountDownDrawer = (props: CountDownDrawerProps) => {
         styles={{ body: { paddingTop: 0 } }}
       >
         <Flex height="100%" width="100%" style={{ overflow: 'hidden' }}>
-          <CircularProgress progress={1 - countdown.remaining / countDownValue}>
-            <Flex style={{ alignItems: 'center' }}>
-              <Typography.Text
-                style={{
-                  fontSize: 'clamp(96px, 10vw, 200px)',
-                  margin: 0,
-                  flex: 1,
-                }}
+          <Flex
+            vertical={false}
+            align="center"
+            justify="center"
+            style={{ flex: 1, minHeight: 0, minWidth: 0, width: '100%' }}
+          >
+            <Button
+              type="text"
+              size="small"
+              onClick={() => adjustTime(-15)}
+              aria-label={`−${t('common.seekSeconds', { count: 15 })}`}
+              style={{ flexShrink: 0, height: 'auto', padding: 8 }}
+            >
+              <Flex align="center" gap={4}>
+                <ArrowArcLeftIcon size={20} />
+                <Typography.Text>
+                  −{t('common.seekSeconds', { count: 15 })}
+                </Typography.Text>
+              </Flex>
+            </Button>
+            <div
+              style={{
+                flex: '0 1 auto',
+                width: 'min(100%, 55vh, 420px)',
+                minWidth: 0,
+                aspectRatio: '1',
+                marginInline: 'auto',
+              }}
+            >
+              <CircularProgress
+                progress={
+                  countDownValue > 0
+                    ? Math.max(
+                        0,
+                        Math.min(1, 1 - countdown.remaining / countDownValue),
+                      )
+                    : 1
+                }
               >
-                {countdown.formatted}
-              </Typography.Text>
-            </Flex>
-          </CircularProgress>
+                <Typography.Text
+                  style={{
+                    fontSize: 'clamp(32px, 8vw, 112px)',
+                    margin: 0,
+                    flexShrink: 0,
+                    fontVariantNumeric: 'tabular-nums',
+                  }}
+                >
+                  {countdown.formatted}
+                </Typography.Text>
+              </CircularProgress>
+            </div>
+            <Button
+              type="text"
+              size="small"
+              onClick={() => adjustTime(15)}
+              aria-label={`+${t('common.seekSeconds', { count: 15 })}`}
+              style={{ flexShrink: 0, height: 'auto', padding: 8 }}
+            >
+              <Flex align="center" gap={4}>
+                <ArrowArcRightIcon size={20} />
+                <Typography.Text>
+                  +{t('common.seekSeconds', { count: 15 })}
+                </Typography.Text>
+              </Flex>
+            </Button>
+          </Flex>
           <Button block size="large" type="primary" onClick={restart}>
             {t('common.restart')}
           </Button>

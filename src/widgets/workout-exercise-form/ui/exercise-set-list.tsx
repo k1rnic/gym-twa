@@ -1,5 +1,5 @@
 import { Set } from '@/shared/api';
-import { Button, FormListOperation } from 'antd';
+import { Button, ConfigProvider, FormListOperation } from 'antd';
 import { DefaultOptionType } from 'antd/es/select';
 
 import { viewerModel } from '@/entities/viewer';
@@ -160,31 +160,33 @@ export const ExerciseSetList = ({
         ))}
       </Flex>
 
-      <Button
-        hidden={!permissions.addTaskSet || compact}
-        type="dashed"
-        size="large"
-        icon={<PlusIcon />}
-        onClick={addNewSet}
-        style={{ flexShrink: 0 }}
-      >
-        {t('exercise.addSet')}
-      </Button>
-
-      <ExerciseKeyboardToolbarItem hidden={!compact} left={token.padding}>
-        <Button size="small" icon={<CaretDownIcon />} type="text" />
-      </ExerciseKeyboardToolbarItem>
-
-      <ExerciseKeyboardToolbarItem hidden={!compact} right={token.padding}>
+      <ConfigProvider componentDisabled={false}>
         <Button
-          size="small"
+          hidden={!permissions.addTaskSet || compact}
+          type="dashed"
+          size="large"
           icon={<PlusIcon />}
-          type="primary"
-          onPointerDown={addNewSet}
+          onClick={addNewSet}
+          style={{ flexShrink: 0 }}
         >
           {t('exercise.addSet')}
         </Button>
-      </ExerciseKeyboardToolbarItem>
+
+        <ExerciseKeyboardToolbarItem hidden={!compact} left={token.padding}>
+          <Button size="small" icon={<CaretDownIcon />} type="text" />
+        </ExerciseKeyboardToolbarItem>
+
+        <ExerciseKeyboardToolbarItem hidden={!compact} right={token.padding}>
+          <Button
+            size="small"
+            icon={<PlusIcon />}
+            type="primary"
+            onPointerDown={addNewSet}
+          >
+            {t('exercise.addSet')}
+          </Button>
+        </ExerciseKeyboardToolbarItem>
+      </ConfigProvider>
     </>
   );
 };

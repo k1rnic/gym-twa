@@ -145,6 +145,10 @@ export const WorkoutExerciseForm = (props: WorkoutExerciseFormProps) => {
               nextTaskId !== null
             }
             runEnabled={runEnabled}
+            editable={
+              (workoutStatus.isPlanned && permissions.modifyWorkout) ||
+              (workoutStatus.isActive && permissions.isGymmer)
+            }
           />
         </Flex>
       </Form>
