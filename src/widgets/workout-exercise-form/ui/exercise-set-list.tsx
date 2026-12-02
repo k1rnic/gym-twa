@@ -161,6 +161,7 @@ export const ExerciseSetList = ({
       </Flex>
 
       <Button
+        disabled={false}
         hidden={!permissions.addTaskSet || compact}
         type="dashed"
         size="large"
@@ -177,6 +178,7 @@ export const ExerciseSetList = ({
 
       <ExerciseKeyboardToolbarItem hidden={!compact} right={token.padding}>
         <Button
+          disabled={false}
           size="small"
           icon={<PlusIcon />}
           type="primary"

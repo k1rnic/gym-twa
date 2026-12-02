@@ -1,3 +1,4 @@
+import { NotificationCount, notificationModel } from '@/entities/notification';
 import { viewerModel } from '@/entities/viewer';
 import { PolicyDrawer } from '@/features/policy-consent';
 import { Api, UserProfileLanguageCodeEnum } from '@/shared/api';
@@ -28,6 +29,7 @@ import {
   FileTextIcon,
   PaletteIcon,
   TranslateIcon,
+  UserPlusIcon,
   UsersThreeIcon,
 } from '@phosphor-icons/react';
 const { Title } = Typography;
@@ -44,6 +46,7 @@ export default function Page() {
 
   const viewer = viewerModel.useViewer();
   const setViewer = viewerModel.useSetViewer();
+  const { unread, pendingRequests } = notificationModel.useNotifications();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { language, setLanguage, languages } = useI18nContext();
@@ -119,7 +122,7 @@ export default function Page() {
             onUploadPhoto={uploadPhoto}
             onDeletePhoto={deletePhoto}
           />
-          <ProfileName user={viewer} />
+          <ProfileName readOnly user={viewer} />
         </Flex>
 
         <Flex p={token.paddingSM} gap={token.paddingSM}>
@@ -167,6 +170,16 @@ export default function Page() {
             <ActionListItem
               nav
               icon={<BellIcon weight="fill" size={28} />}
+              extra={<NotificationCount value={unread} />}
+              onClick={() => navigate('/profile/notifications')}
+            >
+              {t('profile.notifications')}
+            </ActionListItem>
+
+            <ActionListItem
+              nav
+              icon={<UserPlusIcon weight="fill" size={28} />}
+              extra={<NotificationCount value={pendingRequests} />}
               onClick={() => navigate('/profile/requests')}
             >
               {t('profile.requests')}

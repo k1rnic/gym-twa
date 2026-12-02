@@ -44,10 +44,10 @@ const Page = () => {
       });
   }, [masterGymmers, gymer?.gymer_id]);
 
-  const selectedItem = useMemo(
-    () => items.find((i) => pathname.startsWith(`/workouts/${i.id}`))?.id,
-    [items, pathname],
-  );
+  const selectedItem = useMemo(() => {
+    const [, gId] = pathname.split('/').filter(Boolean);
+    return items.find((i) => String(i.id) === gId)?.id;
+  }, [items, pathname]);
 
   const navigateToGymmer = (g: UserAvatarListItem) => {
     navigate(`${g.id}/${TaskGroupStatus.Planned}`);

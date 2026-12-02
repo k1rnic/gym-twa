@@ -1,0 +1,10 @@
+.badge {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ant-color-error);
+  pointer-events: none;
+}
