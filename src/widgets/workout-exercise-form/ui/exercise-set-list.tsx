@@ -46,7 +46,7 @@ export const ExerciseSetList = ({
   const { user_id: viewerId } = viewerModel.useViewer();
   const { t } = useTranslation();
 
-  const valueType: ValueType = workoutStatus.isPlanned ? 'plan' : 'fact';
+  const valueType: ValueType = workoutStatus.isPlannedLike ? 'plan' : 'fact';
   const repField = `${valueType}_rep` as const;
   const weightField = `${valueType}_value` as const;
 

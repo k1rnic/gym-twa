@@ -146,7 +146,7 @@ export const WorkoutExerciseForm = (props: WorkoutExerciseFormProps) => {
             }
             runEnabled={runEnabled}
             editable={
-              (workoutStatus.isPlanned && permissions.modifyWorkout) ||
+              (workoutStatus.isPlannedLike && permissions.modifyWorkout) ||
               (workoutStatus.isActive && permissions.isGymmer)
             }
           />

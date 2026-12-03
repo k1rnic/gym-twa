@@ -3,14 +3,18 @@ import { UserAvatar } from '@/entities/user';
 import { workoutModel } from '@/entities/workout';
 import { useCopyWorkoutAction } from '@/features/copy-workout';
 import { useDeleteWorkoutAction } from '@/features/delete-workout';
+import { usePublishWorkout } from '@/features/publish-workout';
+import { TaskGroupStatus } from '@/shared/api';
 import { formatDateTimeLong } from '@/shared/lib/date';
 import { useTheme } from '@/shared/lib/theme';
 import { CardListItem } from '@/shared/ui/card-list';
 import { Flex } from '@/shared/ui/flex';
 import { List, ListItem } from '@/shared/ui/list';
 
-import { CardProps, Typography } from 'antd';
+import { CardProps, Tag, Typography } from 'antd';
+import { ItemType } from 'antd/es/menu/interface';
 import { MenuProps } from 'antd/lib';
+import { PaperPlaneTiltIcon } from '@phosphor-icons/react';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -45,10 +49,25 @@ export const WorkoutCard = (props: WorkoutCardProps) => {
 
   const copyAction = useCopyWorkoutAction(w, 'copy');
   const deleteAction = useDeleteWorkoutAction(w, 'delete');
+  const publish = usePublishWorkout(w);
+
+  const publishAction = useMemo<ItemType>(
+    () =>
+      publish.canPublish
+        ? {
+            key: 'publish',
+            label: t('training.publish'),
+            icon: <PaperPlaneTiltIcon />,
+            disabled: publish.loading,
+            onClick: publish.publish,
+          }
+        : null,
+    [publish.canPublish, publish.loading, publish.publish, t],
+  );
 
   const actions = useMemo<MenuProps['items']>(
-    () => [copyAction, deleteAction],
-    [copyAction, deleteAction],
+    () => [publishAction, copyAction, deleteAction],
+    [publishAction, copyAction, deleteAction],
   );
 
   const goToWorkoutExercise = (ex: workoutModel.WorkoutExercise) => {
@@ -57,6 +76,22 @@ export const WorkoutCard = (props: WorkoutCardProps) => {
 
   const avatar = w.owner && (
     <UserAvatar size="small" user={w.owner} compact={false} />
+  );
+
+  const description = (
+    <Flex vertical align="flex-start" gap={token.paddingXXS}>
+      <span>
+        {`${taskCount} ${t('training.exercises', {
+          count: taskCount,
+        })}`}
+      </span>
+
+      {w.status === TaskGroupStatus.Draft && (
+        <Tag color="warning" style={{ marginInlineEnd: 0 }}>
+          {t('training.draft')}
+        </Tag>
+      )}
+    </Flex>
   );
 
   const footer = showFinishedAt ? (
@@ -83,9 +118,7 @@ export const WorkoutCard = (props: WorkoutCardProps) => {
     <CardListItem
       id={id}
       title={w.title ?? t('training.titleFallback')}
-      description={`${taskCount} ${t('training.exercises', {
-        count: taskCount,
-      })}`}
+      description={description}
       actions={actions}
       collapsed={collapsed}
       collapsible={collapsible}

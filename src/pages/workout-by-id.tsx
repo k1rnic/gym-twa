@@ -1,4 +1,5 @@
 import { useWorkoutPermissions, workoutModel } from '@/entities/workout';
+import { usePublishWorkout } from '@/features/publish-workout';
 import { Api, TaskGroupStatus } from '@/shared/api';
 import { notify } from '@/shared/lib/notification';
 import { useTheme } from '@/shared/lib/theme';
@@ -8,7 +9,7 @@ import { PageLayout } from '@/shared/ui/page-layout';
 import { SectionTitle } from '@/shared/ui/section-title';
 import { WorkoutExerciseList } from '@/widgets/workout-exercise-list';
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react';
-import { Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd';
 import i18next from 'i18next';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,6 +39,7 @@ const Page = ({ loaderData: workout }: Route.ComponentProps) => {
   const { token } = useTheme();
 
   const permissions = useWorkoutPermissions(workout!);
+  const publish = usePublishWorkout(workout!);
 
   const [form] = Form.useForm<FormValues>();
 
@@ -113,6 +115,19 @@ const Page = ({ loaderData: workout }: Route.ComponentProps) => {
               canModifyWorkout={permissions.modifyWorkout}
             />
           </Flex>
+
+          {publish.canPublish && (
+            <Button
+              type="primary"
+              size="large"
+              block
+              loading={publish.loading}
+              onClick={publish.publish}
+              style={{ flexShrink: 0 }}
+            >
+              {t('training.publish')}
+            </Button>
+          )}
 
           <FloatButton
             icon={<PlayIcon weight="fill" />}

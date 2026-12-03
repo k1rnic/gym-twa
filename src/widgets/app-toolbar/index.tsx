@@ -34,7 +34,6 @@ export const AppToolbar = ({ hidden = false }: AppToolbarProps) => {
 
   const { unread, pendingRequests } = notificationModel.useNotifications();
 
-  const isProfileRoute = pathname.startsWith('/profile');
   const hasUnread = unread > 0 || pendingRequests > 0;
 
   const items: Item[] = useMemo(
@@ -52,15 +51,19 @@ export const AppToolbar = ({ hidden = false }: AppToolbarProps) => {
       {
         value: '/profile',
         label: (
-          <Flex align="center" justify="center" style={{ position: 'relative' }}>
+          <Flex
+            align="center"
+            justify="center"
+            style={{ position: 'relative' }}
+          >
             <IconContainer Icon={UserIcon} />
-            <NotificationDot visible={hasUnread && !isProfileRoute} />
+            <NotificationDot visible={hasUnread} />
           </Flex>
         ),
         className: styles.segmentedItem,
       },
     ],
-    [hasUnread, isProfileRoute],
+    [hasUnread],
   );
 
   const defaultActiveItem = items[0].value;
