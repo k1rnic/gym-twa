@@ -40,6 +40,10 @@
     "new": "new",
     "current": "current",
     "archive": "archive",
+    "draft": "Draft",
+    "publish": "Publish",
+    "publishSuccess": "Workout published",
+    "publishFailed": "Failed to publish workout",
     "empty": "No workouts",
     "emptyExercises": "No exercises yet",
     "titlePlaceholder": "Title",
@@ -73,6 +77,7 @@
       "compound_set": "Compound set"
     },
     "status": {
+      "draft": "draft",
       "planned": "new",
       "running": "current",
       "finished": "archive"
@@ -102,17 +107,56 @@
     "nextExercise": "Next",
     "history": {
       "button": "History",
-      "title": "Exercise history",
+      "title": "History",
       "empty": "No completed sets yet",
       "error": "Failed to load history",
-      "retry": "Retry"
+      "retry": "Retry",
+      "mode": {
+        "list": "List",
+        "chart": "Chart"
+      },
+      "metric": {
+        "weight": "Weight",
+        "e1rm": "e1RM",
+        "volume": "Volume"
+      },
+      "period": {
+        "all": "All time",
+        "m3": "3 months",
+        "m6": "6 months",
+        "y1": "1 year"
+      },
+      "summary": {
+        "total": "Total",
+        "sessions_one": "session",
+        "sessions_other": "sessions",
+        "record": "Max weight",
+        "trend": "e1RM trend",
+        "volume": "Max volume"
+      },
+      "badge": {
+        "record": "record",
+        "maxSet": "to failure",
+        "e1rmRecord": "e1RM · {{value}}",
+        "volumeRecord": "Volume · {{value}}",
+        "weightRecord": "Weight · {{value}}"
+      },
+      "chart": {
+        "empty": "Not enough data for a chart",
+        "single": "Only one session — the chart appears after the next one"
+      },
+      "units": {
+        "volume": "kg"
+      }
     },
     "max": "max",
     "videoLinkTitle": "Video link",
     "videoLinkPlaceholder": "Link",
     "units": {
       "kg": "kg",
-      "reps": "reps"
+      "reps": "reps",
+      "reps_one": "rep",
+      "reps_other": "reps"
     },
     "upload": {
       "title": "Add file",
@@ -179,7 +223,8 @@
       "awaitedRequest": "Request sent",
       "rejectedRequest": "Request rejected",
       "acceptsRequests": "Available for requests"
-    }
+    },
+    "notifications": "Notifications"
   },
   "validation": {},
   "theme": "Theme",
@@ -200,5 +245,33 @@
     "videoDeleteFailed": "Failed to delete video",
     "videoUploaded": "Video uploaded",
     "videoUploadFailed": "Failed to upload video"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet",
+    "markAllRead": "Mark all as read",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "types": {
+      "joinRequest": "{{name}} wants to join you",
+      "workoutAssigned": "Coach {{name}} created a workout for you",
+      "workoutCompleted": "{{name}} completed a workout",
+      "joinRequestAccepted": "Coach {{name}} accepted your request",
+      "joinRequestRejected": "Coach {{name}} declined your request",
+      "masterTerminatedRelationship": "Coach {{name}} detached you",
+      "gymerTerminatedRelationship": "Student {{name}} detached from you"
+    }
+  },
+  "date": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
   }
 }

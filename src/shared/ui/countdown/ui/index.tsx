@@ -1,16 +1,18 @@
 import { useTheme } from '@/shared/lib/theme';
 import { Flex } from '@/shared/ui/flex';
-import { Divider } from 'antd';
+import { ConfigProvider, Divider } from 'antd';
 import { useMemo } from 'react';
 import { CountDownDrawer } from './drawer';
 import { CountDownInput, CountDownInputProps } from './input';
 
 export type CountDownProps = {
   runEnabled?: boolean;
+  editable?: boolean;
 } & CountDownInputProps;
 
 export const CountDown = ({
   runEnabled = true,
+  editable = true,
   ...inputProps
 }: CountDownProps) => {
   const { token } = useTheme();
@@ -33,14 +35,21 @@ export const CountDown = ({
       }}
     >
       <Flex flex={1}>
-        <CountDownInput {...inputProps} />
+        <ConfigProvider componentDisabled={false}>
+          <CountDownInput
+            {...inputProps}
+            disabled={!editable || Boolean(inputProps.disabled)}
+          />
+        </ConfigProvider>
       </Flex>
 
       {runEnabled && <Divider type="vertical" style={{ height: '2em' }} />}
 
       {runEnabled && (
         <Flex flex={1} vertical={false}>
-          <CountDownDrawer value={countdown} disabled={!countdown} />
+          <ConfigProvider componentDisabled={false}>
+            <CountDownDrawer value={countdown} disabled={!countdown} />
+          </ConfigProvider>
         </Flex>
       )}
     </Flex>

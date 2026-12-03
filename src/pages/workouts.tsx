@@ -1,4 +1,5 @@
 import { viewerModel } from '@/entities/viewer';
+import { workoutModel } from '@/entities/workout';
 import { Api, TaskGroupStatus } from '@/shared/api';
 import { Flex } from '@/shared/ui/flex';
 import { FloatButton } from '@/shared/ui/float-button';
@@ -22,14 +23,31 @@ export const clientLoader = async ({ params }: Route.ClientLoaderArgs) => {
   const gymmerId = +params.gId;
   const viewer = viewerModel.getViewerState()!;
   const isMe = viewer.gymer?.gymer_id === gymmerId;
+  const status = params.status as TaskGroupStatus;
 
-  return await Api.taskGroup
-    .listTaskGroup({
-      gymer_id: gymmerId,
-      master_id: isMe ? undefined : viewer.master?.master_id,
-      status: params.status as TaskGroupStatus,
-    })
-    .catch(() => []);
+  const fetchWorkouts = (status: TaskGroupStatus) =>
+    Api.taskGroup
+      .listTaskGroup({
+        gymer_id: gymmerId,
+        master_id: isMe ? undefined : viewer.master?.master_id,
+        status,
+      })
+      .catch((): workoutModel.Workout[] => []);
+
+  // The "new" tab shows drafts next to planned workouts, but drafts are
+  // visible to their owner only.
+  if (status === TaskGroupStatus.Planned) {
+    const [planned, drafts] = await Promise.all([
+      fetchWorkouts(TaskGroupStatus.Planned),
+      fetchWorkouts(TaskGroupStatus.Draft),
+    ]);
+
+    const ownDrafts = drafts.filter((w) => w.owner_id === viewer.user_id);
+
+    return [...ownDrafts, ...planned];
+  }
+
+  return fetchWorkouts(status);
 };
 
 const Page = ({ loaderData: workouts, params }: Route.ComponentProps) => {

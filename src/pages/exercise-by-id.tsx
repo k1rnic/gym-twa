@@ -103,7 +103,6 @@ const Page = ({ loaderData: initialValues }: Route.ComponentProps) => {
             <ExerciseHistoryButton
               exerciseId={initialValues.exercise_id}
               gymerId={viewer.gymer?.gymer_id}
-              exerciseName={initialValues.exercise_name}
             />
           </Flex>
 
@@ -111,7 +110,7 @@ const Page = ({ loaderData: initialValues }: Route.ComponentProps) => {
             name="description"
             label={t('exercise.description')}
           >
-            <TextArea size="large" autoSize={{ minRows: 3, maxRows: 6 }} />
+            <TextArea size="large" autoSize={{ maxRows: 6 }} />
           </Form.Item>
         </Form>
 

@@ -1,7 +1,8 @@
 import { masterModel } from '@/entities/master';
+import { NotificationItem, notificationApi } from '@/entities/notification';
 import { formatUserFullName, UserAvatar } from '@/entities/user';
 import { viewerModel } from '@/entities/viewer';
-import { Api, NotificationUserResponse } from '@/shared/api';
+import { respondToJoinRequest } from '@/features/join-request';
 import { notify } from '@/shared/lib/notification';
 import { Flex } from '@/shared/ui/flex';
 import { List, ListItem } from '@/shared/ui/list';
@@ -22,18 +23,18 @@ export default function Page() {
     viewer.gymer?.gymer_id,
   );
 
-  const [requests, setRequests] = useState<NotificationUserResponse[]>([]);
+  const [requests, setRequests] = useState<NotificationItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [actionId, setActionId] = useState<number | null>(null);
 
   const loadRequests = async () => {
     setLoading(true);
     try {
-      const data = await Api.notification.recipientNotification(
-        viewer.user_id,
-        { is_read: false },
-      );
-      setRequests(data ?? []);
+      const page = await notificationApi.list(viewer.user_id, {
+        scope: 'requests',
+        limit: 100,
+      });
+      setRequests(page.items ?? []);
     } finally {
       setLoading(false);
     }
@@ -46,9 +47,7 @@ export default function Page() {
   const handleRequest = async (notificationId: number, accept: boolean) => {
     setActionId(notificationId);
     try {
-      await Api.notification.closeJoinRequest(notificationId, {
-        accept_flg: accept,
-      });
+      await respondToJoinRequest(notificationId, accept);
       notify.success(
         accept ? t('profile.requestAccepted') : t('profile.requestRejected'),
       );
@@ -68,12 +67,14 @@ export default function Page() {
           emptyText={loading ? '' : t('profile.noRequests')}
           variant="contained"
           renderItem={(item) => {
-            const gymerId = item.sender_user?.gymer?.gymer_id;
+            const userId = item.sender_user?.user_id;
 
             return (
               <ListItem
                 nav
-                onClick={() => navigate(`/profile/gymmers/${gymerId}`)}
+                onClick={() =>
+                  userId ? navigate(`/profile/gymmers/${userId}`) : undefined
+                }
                 avatar={
                   item.sender_user && (
                     <UserAvatar size="large" user={item.sender_user} />
@@ -110,8 +111,7 @@ export default function Page() {
                   </Button>,
                   <Button
                     key="reject"
-                    danger
-                    type="primary"
+                    type="text"
                     size="small"
                     loading={actionId === item.notification_id}
                     onClick={(event) => {

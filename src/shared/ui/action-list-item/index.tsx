@@ -20,7 +20,7 @@ export const ActionListItem = ({
     <ListItem
       leftExtra={icon}
       rightExtra={
-        <Flex vertical={false}>
+        <Flex vertical={false} align="center">
           {extra}
           {nav && <CaretRightIcon />}
         </Flex>

@@ -42,6 +42,10 @@
     "new": "новые",
     "current": "текущие",
     "archive": "архив",
+    "draft": "Черновик",
+    "publish": "Опубликовать",
+    "publishSuccess": "Тренировка опубликована",
+    "publishFailed": "Не удалось опубликовать тренировку",
     "empty": "Нет тренировок",
     "emptyExercises": "Упражнения пока не добавлены",
     "titlePlaceholder": "Название",
@@ -79,6 +83,7 @@
       "compound_set": "Составной сет"
     },
     "status": {
+      "draft": "черновик",
       "planned": "новые",
       "running": "текущие",
       "finished": "архив"
@@ -112,17 +117,60 @@
     "nextExercise": "Дальше",
     "history": {
       "button": "История",
-      "title": "История упражнения",
+      "title": "История",
       "empty": "Пока нет выполненных подходов",
       "error": "Не удалось загрузить историю",
-      "retry": "Повторить"
+      "retry": "Повторить",
+      "mode": {
+        "list": "Список",
+        "chart": "График"
+      },
+      "metric": {
+        "weight": "Вес",
+        "e1rm": "e1RM",
+        "volume": "Объём"
+      },
+      "period": {
+        "all": "Всё время",
+        "m3": "3 месяца",
+        "m6": "6 месяцев",
+        "y1": "1 год"
+      },
+      "summary": {
+        "total": "Всего",
+        "sessions_one": "тренировка",
+        "sessions_few": "тренировки",
+        "sessions_many": "тренировок",
+        "sessions_other": "тренировок",
+        "record": "Макс. вес",
+        "trend": "Тренд e1RM",
+        "volume": "Макс. объём"
+      },
+      "badge": {
+        "record": "рекорд",
+        "maxSet": "на максимум",
+        "e1rmRecord": "e1RM · {{value}}",
+        "volumeRecord": "Объём · {{value}}",
+        "weightRecord": "Вес · {{value}}"
+      },
+      "chart": {
+        "empty": "Недостаточно данных для графика",
+        "single": "Всего одна тренировка — график появится после следующей"
+      },
+      "units": {
+        "volume": "кг"
+      }
     },
     "max": "max",
     "videoLinkTitle": "Ссылка на видео",
     "videoLinkPlaceholder": "Ссылка",
     "units": {
       "kg": "кг",
-      "reps": "раз"
+      "reps": "раз",
+      "reps_one": "раз",
+      "reps_few": "раза",
+      "reps_many": "раз",
+      "reps_other": "раз"
     },
     "upload": {
       "title": "Добавить файл",
@@ -189,7 +237,8 @@
       "awaitedRequest": "Заявка отправлена",
       "rejectedRequest": "Заявка отклонена",
       "acceptsRequests": "Доступен для заявок"
-    }
+    },
+    "notifications": "Уведомления"
   },
   "validation": {},
   "theme": "Тема",
@@ -210,5 +259,39 @@
     "videoDeleteFailed": "Не удалось удалить видео",
     "videoUploaded": "Видео загружено",
     "videoUploadFailed": "Не удалось загрузить видео"
+  },
+  "notifications": {
+    "title": "Уведомления",
+    "empty": "Пока нет уведомлений",
+    "markAllRead": "Прочитать все",
+    "groups": {
+      "today": "Сегодня",
+      "yesterday": "Вчера",
+      "earlier": "Ранее"
+    },
+    "types": {
+      "joinRequest": "{{name}} хочет прикрепиться к вам",
+      "workoutAssigned": "Тренер {{name}} создал для вас тренировку",
+      "workoutCompleted": "{{name}} завершил тренировку",
+      "joinRequestAccepted": "Тренер {{name}} принял вашу заявку",
+      "joinRequestRejected": "Тренер {{name}} отклонил вашу заявку",
+      "masterTerminatedRelationship": "Тренер {{name}} открепил вас",
+      "gymerTerminatedRelationship": "Ученик {{name}} открепился от вас"
+    }
+  },
+  "date": {
+    "justNow": "только что",
+    "minutesAgo_one": "{{count}} минуту назад",
+    "minutesAgo_few": "{{count}} минуты назад",
+    "minutesAgo_many": "{{count}} минут назад",
+    "minutesAgo_other": "{{count}} минут назад",
+    "hoursAgo_one": "{{count}} час назад",
+    "hoursAgo_few": "{{count}} часа назад",
+    "hoursAgo_many": "{{count}} часов назад",
+    "hoursAgo_other": "{{count}} часов назад",
+    "daysAgo_one": "{{count}} день назад",
+    "daysAgo_few": "{{count}} дня назад",
+    "daysAgo_many": "{{count}} дней назад",
+    "daysAgo_other": "{{count}} дней назад"
   }
 }

@@ -1,5 +1,6 @@
 import { masterModel } from '@/entities/master';
 import { viewerModel } from '@/entities/viewer';
+import { sendJoinRequest } from '@/features/join-request';
 import { Api, GymerMasterStatus } from '@/shared/api';
 import { notify } from '@/shared/lib/notification';
 import { useTheme } from '@/shared/lib/theme';
@@ -37,7 +38,7 @@ export default function Page() {
     if (!master) return;
     setActionLoading(true);
     try {
-      await Api.notification.joinMasterRequest({
+      await sendJoinRequest({
         sender: viewer.user_id,
         recipient: master.user_id!,
       });

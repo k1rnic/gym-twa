@@ -76,6 +76,79 @@ export const formatDateTimeLong = (maybeDate: string | null | Date) => {
   }).format(date);
 };
 
+/**
+ * Относительное время: «5 минут назад», «вчера», «3 дня назад».
+ * Для дат старше недели возвращает абсолютную дату.
+ */
+export const formatRelativeTime = (
+  maybeDate: string | null | Date,
+  now: Date = new Date(),
+) => {
+  const date = toValidDate(maybeDate);
+
+  if (!date) {
+    return i18next.t('common.invalidDate');
+  }
+
+  const diffMinutes = Math.round((now.getTime() - date.getTime()) / 60_000);
+
+  if (diffMinutes < 1) {
+    return i18next.t('date.justNow');
+  }
+
+  if (diffMinutes < 60) {
+    return i18next.t('date.minutesAgo', { count: diffMinutes });
+  }
+
+  const diffHours = Math.round(diffMinutes / 60);
+
+  if (diffHours < 24) {
+    return i18next.t('date.hoursAgo', { count: diffHours });
+  }
+
+  const diffDays = Math.round(diffHours / 24);
+
+  if (diffDays < 7) {
+    return i18next.t('date.daysAgo', { count: diffDays });
+  }
+
+  return formatDate(date, 'date');
+};
+
+/**
+ * Время без даты: «14:30».
+ */
+export const formatTime = (maybeDate: string | null | Date) => {
+  const date = toValidDate(maybeDate);
+
+  if (!date) {
+    return i18next.t('common.invalidDate');
+  }
+
+  return new Intl.DateTimeFormat(resolveDateLocale(), {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
+};
+
+/**
+ * Короткие дата и время: «4 ноя, 14:30».
+ */
+export const formatDateTimeShort = (maybeDate: string | null | Date) => {
+  const date = toValidDate(maybeDate);
+
+  if (!date) {
+    return i18next.t('common.invalidDate');
+  }
+
+  const day = new Intl.DateTimeFormat(resolveDateLocale(), {
+    day: 'numeric',
+    month: 'short',
+  }).format(date);
+
+  return `${day}, ${formatTime(date)}`;
+};
+
 export const formatMonthYear = (maybeDate: string | null | Date) => {
   const date = toValidDate(maybeDate);
 

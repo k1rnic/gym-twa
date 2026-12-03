@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 export const getLocalStorageKey = (key: string) =>
   `${import.meta.env.APP_LOCAL_STORAGE_KEY}/${key}`;
@@ -26,18 +26,19 @@ export const useLocalStorage = <T>(key: string, initialValue: T) => {
     getLocalStorageValue(key, initialValue),
   );
 
+  const storedValueRef = useRef(storedValue);
+
   const setValue = useCallback(
     (next: T | ((value: T) => T)) => {
-      setStoredValue((currentValue) => {
-        const updatedValue =
-          typeof next === 'function'
-            ? (next as (value: T) => T)(currentValue)
-            : next;
+      const updatedValue =
+        typeof next === 'function'
+          ? (next as (value: T) => T)(storedValueRef.current)
+          : next;
 
-        setLocalStorageValue(key, updatedValue);
+      storedValueRef.current = updatedValue;
 
-        return updatedValue;
-      });
+      setLocalStorageValue(key, updatedValue);
+      setStoredValue(updatedValue);
     },
 
     [key],

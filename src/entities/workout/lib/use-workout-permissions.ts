@@ -18,20 +18,20 @@ export const useWorkoutPermissions = (
 
   const modifyWorkout =
     (isOwner && isGymmer && !status.isFinished) ||
-    (isOwner && status.isPlanned);
+    (isOwner && status.isPlannedLike);
 
   const runWorkout = isGymmer && status.isPlanned;
   const finishWorkout = isGymmer && status.isActive;
 
   const deleteWorkout = useMemo(() => {
     if (status.isFinished) return false;
-    return isGymmer || (isOwner && status.isPlanned);
+    return isGymmer || (isOwner && status.isPlannedLike);
   }, [status, isOwner, isGymmer]);
 
   const addTask = isOwner && !status.isFinished;
 
   const deleteTask =
-    (isGymmer && !status.isFinished) || (isTaskOwner && status.isPlanned);
+    (isGymmer && !status.isFinished) || (isTaskOwner && status.isPlannedLike);
 
   return {
     modifyWorkout,

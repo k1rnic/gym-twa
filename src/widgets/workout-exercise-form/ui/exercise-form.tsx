@@ -114,7 +114,6 @@ export const WorkoutExerciseForm = (props: WorkoutExerciseFormProps) => {
                 <ExerciseHistoryButton
                   exerciseId={exercise.exercise_id}
                   gymerId={workout.gymer_id}
-                  exerciseName={exercise.exercise?.exercise_name}
                 />
               </Flex>
 
@@ -146,6 +145,10 @@ export const WorkoutExerciseForm = (props: WorkoutExerciseFormProps) => {
               nextTaskId !== null
             }
             runEnabled={runEnabled}
+            editable={
+              (workoutStatus.isPlannedLike && permissions.modifyWorkout) ||
+              (workoutStatus.isActive && permissions.isGymmer)
+            }
           />
         </Flex>
       </Form>

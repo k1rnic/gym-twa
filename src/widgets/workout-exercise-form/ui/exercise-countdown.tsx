@@ -5,9 +5,14 @@ import { useTranslation } from 'react-i18next';
 type Props = {
   hidden?: boolean;
   runEnabled: boolean;
+  editable: boolean;
 };
 
-export const ExerciseCountDown = ({ hidden = false, runEnabled }: Props) => {
+export const ExerciseCountDown = ({
+  hidden = false,
+  runEnabled,
+  editable,
+}: Props) => {
   const { t } = useTranslation();
 
   return (
@@ -16,7 +21,11 @@ export const ExerciseCountDown = ({ hidden = false, runEnabled }: Props) => {
       name={['task_properties', 'rest']}
       style={{ margin: 0, width: '100%' }}
     >
-      <CountDown runEnabled={runEnabled} placeholder={t('exercise.playRest')} />
+      <CountDown
+        runEnabled={runEnabled}
+        editable={editable}
+        placeholder={t('exercise.playRest')}
+      />
     </Form.Item>
   );
 };
