@@ -36,10 +36,8 @@ export const resolveNotificationLink = (
     }
 
     case 'join_request': {
-      // Роут `/profile/gymmers/:userId` ждёт именно user_id.
-      const userId = sender_user?.user_id;
-
-      return userId ? `/profile/gymmers/${userId}` : null;
+      // Заявка на присоединение ведёт не в профиль ученика, а к списку заявок.
+      return '/profile/requests';
     }
 
     case 'join_request_accepted':
