@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 type ViewportInsets = {
   topSafeArea: number;
   bottomSafeArea: number;
+  /** высота области, перекрытой интерфейсом Telegram (шапка с кнопками) */
+  contentSafeAreaInsetTop: number;
 };
 
 const readInsets = (
@@ -17,6 +19,7 @@ const readInsets = (
   bottomSafeArea: viewport.isFullscreen()
     ? viewport.safeAreaInsetBottom() + paddingBottom
     : paddingBottom,
+  contentSafeAreaInsetTop: viewport.contentSafeAreaInsetTop(),
 });
 
 export const useViewport = (): ViewportInsets => {
@@ -32,7 +35,8 @@ export const useViewport = (): ViewportInsets => {
         const next = readInsets(paddingXL, paddingSM);
 
         return current.topSafeArea === next.topSafeArea &&
-          current.bottomSafeArea === next.bottomSafeArea
+          current.bottomSafeArea === next.bottomSafeArea &&
+          current.contentSafeAreaInsetTop === next.contentSafeAreaInsetTop
           ? current
           : next;
       });
@@ -40,6 +44,7 @@ export const useViewport = (): ViewportInsets => {
     const unsubs = [
       viewport.isFullscreen.sub(update),
       viewport.safeAreaInsets.sub(update),
+      viewport.contentSafeAreaInsets.sub(update),
     ];
 
     update();

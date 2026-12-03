@@ -14,10 +14,10 @@ export const useExercisePermissions = (
 
   const addTaskSet = useMemo(() => {
     if (workoutStatus.isFinished) return false;
-    return (
-      permissions.isGymmer ||
-      (permissions.isTaskOwner && workoutStatus.isPlanned)
-    );
+    else if (workoutStatus.isPlanned) {
+      return permissions.isTaskOwner;
+    }
+    return permissions.isGymmer;
   }, [workoutStatus, permissions.isTaskOwner, permissions.isGymmer]);
 
   const editSetValues =

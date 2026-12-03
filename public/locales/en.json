@@ -218,7 +218,8 @@
       "awaitedRequest": "Request sent",
       "rejectedRequest": "Request rejected",
       "acceptsRequests": "Available for requests"
-    }
+    },
+    "notifications": "Notifications"
   },
   "validation": {},
   "theme": "Theme",
@@ -239,5 +240,33 @@
     "videoDeleteFailed": "Failed to delete video",
     "videoUploaded": "Video uploaded",
     "videoUploadFailed": "Failed to upload video"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet",
+    "markAllRead": "Mark all as read",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "types": {
+      "joinRequest": "{{name}} wants to join you",
+      "workoutAssigned": "Coach {{name}} created a workout for you",
+      "workoutCompleted": "{{name}} completed a workout",
+      "joinRequestAccepted": "Coach {{name}} accepted your request",
+      "joinRequestRejected": "Coach {{name}} declined your request",
+      "masterTerminatedRelationship": "Coach {{name}} detached you",
+      "gymerTerminatedRelationship": "Student {{name}} detached from you"
+    }
+  },
+  "date": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
   }
 }

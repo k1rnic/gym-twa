@@ -27,6 +27,7 @@ export enum TaskStatus {
 
 /** TaskGroupStatus */
 export enum TaskGroupStatus {
+  Draft = "draft",
   Planned = "planned",
   Running = "running",
   Finished = "finished",
@@ -47,6 +48,11 @@ export enum TaskGroupBlockType {
 /** NotificationType */
 export enum NotificationType {
   JoinRequest = "join_request",
+  CloseJoinRequest = "close_join_request",
+  TaskGroupPlanned = "task_group_planned",
+  TaskGroupFinished = "task_group_finished",
+  MasterTerminatedRelationship = "master_terminated_relationship",
+  GymerTerminatedRelationship = "gymer_terminated_relationship",
 }
 
 /** GymerMasterStatus */
@@ -90,6 +96,17 @@ export interface BodyUploadAttachmentGymTaskNotesTaskIdAttachmentsPost {
    * @format binary
    */
   file: File;
+}
+
+/** CloseJoinRequestPayload */
+export interface CloseJoinRequestPayload {
+  /**
+   * Notification Id
+   * @exclusiveMin 0
+   */
+  notification_id: number;
+  /** Status */
+  status: CloseJoinRequestPayloadStatusEnum;
 }
 
 /** CreateExercise */
@@ -194,6 +211,15 @@ export interface HTTPValidationError {
   detail?: ValidationError[];
 }
 
+/** MarkNotificationsAsRead */
+export interface MarkNotificationsAsRead {
+  /**
+   * Notification Ids
+   * @minItems 1
+   */
+  notification_ids: number[];
+}
+
 /** Master */
 export interface Master {
   /** Master Id */
@@ -253,6 +279,28 @@ export interface MastersGymer {
   user_id: number;
 }
 
+/** NotificationPageResponse */
+export interface NotificationPageResponse {
+  /** Items */
+  items: NotificationUserResponse[];
+  /**
+   * Total
+   * @min 0
+   */
+  total: number;
+  /**
+   * Limit
+   * @min 1
+   * @max 100
+   */
+  limit: number;
+  /**
+   * Skip
+   * @min 0
+   */
+  skip: number;
+}
+
 /** NotificationResponse */
 export interface NotificationResponse {
   /** Notification Id */
@@ -271,6 +319,13 @@ export interface NotificationResponse {
    */
   created_dttm: string;
   notification_type: NotificationType;
+  /** Payload */
+  payload?:
+    | CloseJoinRequestPayload
+    | TaskGroupPlannedResponsePayload
+    | TaskGroupFinishedResponsePayload
+    | object
+    | null;
 }
 
 /** NotificationUserResponse */
@@ -291,6 +346,13 @@ export interface NotificationUserResponse {
    */
   created_dttm: string;
   notification_type: NotificationType;
+  /** Payload */
+  payload?:
+    | CloseJoinRequestPayload
+    | TaskGroupPlannedResponsePayload
+    | TaskGroupFinishedResponsePayload
+    | object
+    | null;
   sender_user?: User | null;
 }
 
@@ -402,12 +464,30 @@ export interface TaskGroupBlock {
   task_ids?: number[];
 }
 
+/** TaskGroupFinishedResponsePayload */
+export interface TaskGroupFinishedResponsePayload {
+  /**
+   * Task Group Id
+   * @exclusiveMin 0
+   */
+  task_group_id: number;
+}
+
 /** TaskGroupOrderIndex */
 export interface TaskGroupOrderIndex {
   /** Task Group Id */
   task_group_id: number;
   /** Order Idx */
   order_idx: number;
+}
+
+/** TaskGroupPlannedResponsePayload */
+export interface TaskGroupPlannedResponsePayload {
+  /**
+   * Task Group Id
+   * @exclusiveMin 0
+   */
+  task_group_id: number;
 }
 
 /** TaskNoteAttachment */
@@ -729,6 +809,12 @@ export interface ValidationError {
   type: string;
 }
 
+/** Status */
+export enum CloseJoinRequestPayloadStatusEnum {
+  Accepted = "accepted",
+  Rejected = "rejected",
+}
+
 /** Viewer Role */
 export enum TaskNoteContextViewerRoleEnum {
   Gymer = "gymer",
@@ -923,7 +1009,7 @@ export class HttpClient<SecurityDataType = unknown> {
 
 /**
  * @title Api gym
- * @version 2.24.0
+ * @version 2.28.0
  */
 export class Endpoints<
   SecurityDataType extends unknown,
@@ -1652,6 +1738,24 @@ export class Endpoints<
      * No description
      *
      * @tags task_group
+     * @name PublishTaskGroup
+     * @summary Publish a workout draft
+     * @request POST:/gym/task_group/{task_group_id}/publish
+     * @secure
+     */
+    publishTaskGroup: (taskGroupId: number, params: RequestParams = {}) =>
+      this.request<any, HTTPValidationError>({
+        path: `/gym/task_group/${taskGroupId}/publish`,
+        method: "POST",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags task_group
      * @name CopyTaskGroup
      * @summary Creating task_group
      * @request POST:/gym/task_group/copy/{task_group_id}
@@ -2119,6 +2223,24 @@ export class Endpoints<
      * No description
      *
      * @tags notification
+     * @name RecipientUnreadCount
+     * @summary Recipient Unread Count
+     * @request GET:/gym/notification/recipient/{user_id}/unread_count
+     * @secure
+     */
+    recipientUnreadCount: (userId: number, params: RequestParams = {}) =>
+      this.request<number, HTTPValidationError>({
+        path: `/gym/notification/recipient/${userId}/unread_count`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags notification
      * @name RecipientNotification
      * @summary Recipient Notification
      * @request GET:/gym/notification/recipient/{user_id}
@@ -2129,14 +2251,28 @@ export class Endpoints<
       query?: {
         /**
          * Is Read
-         * is read flag
-         * @default false
+         * is read flag; omitted returns all
          */
-        is_read?: boolean;
+        is_read?: boolean | null;
+        /** Notification Type */
+        notification_type?: NotificationType | null;
+        /**
+         * Limit
+         * @min 1
+         * @max 100
+         * @default 20
+         */
+        limit?: number;
+        /**
+         * Skip
+         * @min 0
+         * @default 0
+         */
+        skip?: number;
       },
       params: RequestParams = {},
     ) =>
-      this.request<NotificationUserResponse[], HTTPValidationError>({
+      this.request<NotificationPageResponse, HTTPValidationError>({
         path: `/gym/notification/recipient/${userId}`,
         method: "GET",
         query: query,
@@ -2170,6 +2306,26 @@ export class Endpoints<
         method: "POST",
         query: query,
         secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags notification
+     * @name MarkAsRead
+     * @summary Mark As Read
+     * @request PUT:/gym/notification/mark_as_read/
+     * @secure
+     */
+    markAsRead: (data: MarkNotificationsAsRead, params: RequestParams = {}) =>
+      this.request<any, HTTPValidationError>({
+        path: `/gym/notification/mark_as_read/`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         format: "json",
         ...params,
       }),

@@ -1,3 +1,4 @@
+import { NotificationDot, notificationModel } from '@/entities/notification';
 import { useTheme } from '@/shared/lib/theme';
 import { Flex } from '@/shared/ui/flex';
 import {
@@ -13,7 +14,7 @@ import styles from './app-toolbar-styles.module.css';
 
 const IconContainer = ({ Icon }: { Icon: ComponentType<IconProps> }) => (
   <Flex>
-    <Icon weight="fill" />
+    <Icon size={24} weight="fill" />
   </Flex>
 );
 
@@ -23,24 +24,6 @@ interface Item {
   className?: string;
 }
 
-const items: Item[] = [
-  {
-    value: '/workouts',
-    label: <IconContainer Icon={BarbellIcon} />,
-    className: styles.segmentedItem,
-  },
-  {
-    value: '/exercises',
-    label: <IconContainer Icon={NotepadIcon} />,
-    className: styles.segmentedItem,
-  },
-  {
-    value: '/profile',
-    label: <IconContainer Icon={UserIcon} />,
-    className: styles.segmentedItem,
-  },
-];
-
 export type AppToolbarProps = {
   hidden?: boolean;
 };
@@ -49,11 +32,42 @@ export const AppToolbar = ({ hidden = false }: AppToolbarProps) => {
   const { token } = useTheme();
   const { pathname } = useLocation();
 
+  const { unread, pendingRequests } = notificationModel.useNotifications();
+
+  const isProfileRoute = pathname.startsWith('/profile');
+  const hasUnread = unread > 0 || pendingRequests > 0;
+
+  const items: Item[] = useMemo(
+    () => [
+      {
+        value: '/workouts',
+        label: <IconContainer Icon={BarbellIcon} />,
+        className: styles.segmentedItem,
+      },
+      {
+        value: '/exercises',
+        label: <IconContainer Icon={NotepadIcon} />,
+        className: styles.segmentedItem,
+      },
+      {
+        value: '/profile',
+        label: (
+          <Flex align="center" justify="center" style={{ position: 'relative' }}>
+            <IconContainer Icon={UserIcon} />
+            <NotificationDot visible={hasUnread && !isProfileRoute} />
+          </Flex>
+        ),
+        className: styles.segmentedItem,
+      },
+    ],
+    [hasUnread, isProfileRoute],
+  );
+
   const defaultActiveItem = items[0].value;
 
   const activeItem = useMemo(
     () => items.find((item) => pathname.startsWith(item.value)),
-    [pathname],
+    [items, pathname],
   );
 
   const navigate = useNavigate();

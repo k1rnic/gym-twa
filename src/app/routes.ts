@@ -27,6 +27,7 @@ export default [
         route(':masterId', '../pages/master-by-id.tsx'),
       ]),
       route('requests', '../pages/profile-requests.tsx'),
+      route('notifications', '../pages/profile-notifications.tsx'),
       ...prefix('gymmers', [
         index('../pages/profile-gymmers.tsx'),
         route(':userId', '../pages/gymmer-by-id.tsx'),
