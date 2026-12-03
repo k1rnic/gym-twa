@@ -40,6 +40,10 @@
     "new": "new",
     "current": "current",
     "archive": "archive",
+    "draft": "Draft",
+    "publish": "Publish",
+    "publishSuccess": "Workout published",
+    "publishFailed": "Failed to publish workout",
     "empty": "No workouts",
     "emptyExercises": "No exercises yet",
     "titlePlaceholder": "Title",
@@ -73,6 +77,7 @@
       "compound_set": "Compound set"
     },
     "status": {
+      "draft": "draft",
       "planned": "new",
       "running": "current",
       "finished": "archive"

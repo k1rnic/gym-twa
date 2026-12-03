@@ -42,6 +42,10 @@
     "new": "новые",
     "current": "текущие",
     "archive": "архив",
+    "draft": "Черновик",
+    "publish": "Опубликовать",
+    "publishSuccess": "Тренировка опубликована",
+    "publishFailed": "Не удалось опубликовать тренировку",
     "empty": "Нет тренировок",
     "emptyExercises": "Упражнения пока не добавлены",
     "titlePlaceholder": "Название",
@@ -79,6 +83,7 @@
       "compound_set": "Составной сет"
     },
     "status": {
+      "draft": "черновик",
       "planned": "новые",
       "running": "текущие",
       "finished": "архив"
